@@ -1,0 +1,35 @@
+.selectbox {
+	font-size: 12px;
+	background: transparent url("input-text-8.png") repeat-x; 
+    border: 1px solid #999; 
+    outline:0; 
+    height:23px; 
+    width: 120px; 
+}
+
+.selectoption {
+	font-size: 12px;
+	background: transparent url("input-text-8.png") repeat-x; 
+    border: 1px solid #999; 
+    outline:0; 
+    height:23px; 
+    width: 70px; 
+}
+
+.textbox {
+	font-size: 12px;
+    background: transparent url("input-text-8.png") repeat-x; 
+    border: 1px solid #999; 
+    outline:0; 
+    height:18px; 
+    width:120px; 
+  }
+  
+ .search_btn {
+	font-size: 12px;
+    background: transparent url("input-text-8.png") repeat-x; 
+    border: 1px solid #999; 
+    outline:0;
+ 	height:22px;
+ 	width:40px;
+ }

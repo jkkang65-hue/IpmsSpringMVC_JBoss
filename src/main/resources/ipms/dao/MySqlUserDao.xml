@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+  PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+  "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="ipms.dao.UserDao">
+  <resultMap type="user" id="userResultMap">
+    <result column="id" property="id"/>
+    <result column="firstName" property="firstName"/>
+    <result column="lastName" property="lastName" />
+  </resultMap>
+
+  <select id="selectAll" resultType="int">
+    select count(*)
+    from PERSONS
+  </select>
+    
+  <select id="selectList" parameterType="map" resultMap="userResultMap">
+    select id, firstName, lastName
+    from PERSONS
+    order by id
+    limit #{from}, #{to}
+  </select>
+  
+  <insert id="insert" parameterType="user">
+    insert into PERSONS (firstName, lastName)
+    values (#{firstName}, #{lastName})
+  </insert>
+  
+  <select id="selectOne" parameterType="int" resultMap="userResultMap">
+    select PNO, PNAME, CONTENT, STA_DATE, END_DATE, STATE, CRE_DATE, TAGS
+    from PERSONS 
+    where PNO=#{value}
+  </select>
+  
+  <update id="update" parameterType="map">
+    update PERSONS 
+    <set>
+      <if test="firstName != null">firstName=#{firstName},</if>
+      <if test="lastName != null">lastName=#{lastName},</if>
+    </set>
+    where id=#{id}
+  </update>
+  
+<!--   <delete id="delete" parameterType="int"> -->
+  <delete id="delete" parameterType="map">
+    delete from PERSONS 
+    where id=#{id}
+  </delete>
+</mapper>
